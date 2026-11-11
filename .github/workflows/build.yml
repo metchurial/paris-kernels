@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0
+# Builds paris-kernels.wasm with clang and wasm-ld from LLVM 23, fails if two builds differ, and keeps the module as
+# a workflow artifact. The C++ uses #embed, which needs clang 19 or later.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      PARIS_CLANG: clang++-23
+      PARIS_WASM_LD: wasm-ld-23
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # LLVM's own packages, which include the WebAssembly target and lld's wasm-ld.
+      - name: Install clang and wasm-ld
+        run: |
+          wget -qO llvm.sh https://apt.llvm.org/llvm.sh
+          sudo bash llvm.sh 23
+          clang++-23 --version
+
+      - name: Check the build is reproducible
+        run: node tools/build/build.mjs --check
+
+      - name: Build
+        run: node tools/build/build.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paris-kernels.wasm
+          path: dist/paris-kernels.wasm
