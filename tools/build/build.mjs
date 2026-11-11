@@ -65,14 +65,27 @@ function firstExisting(...candidates) {
 }
 
 /**
+ * Returns the path of a tool named by an environment variable: the value itself when it holds a slash, else the
+ * command of that name on `PATH`. clang's `-fuse-ld` takes a path, not a command name.
+ *
+ * @param {string} name the environment variable
+ * @returns {string | null} the tool's path, or null when the variable is unset or names no command
+ */
+function fromEnv(name) {
+  const value = process.env[name];
+  if (!value) return null;
+  return value.includes("/") ? value : which(value);
+}
+
+/**
  * Returns the compiler and linker to use and the compiler's version line, or the reason there are none.
  *
  * @returns {{clang: string, ld: string, version: string} | {missing: string}} the toolchain, or why it is missing
  */
 function toolchain() {
-  const clang = process.env[ENV.clang] ||
+  const clang = fromEnv(ENV.clang) ||
     firstExisting("/opt/homebrew/opt/llvm/bin/clang++", "/usr/local/opt/llvm/bin/clang++") || which("clang++");
-  const ld = process.env[ENV.wasmLd] ||
+  const ld = fromEnv(ENV.wasmLd) ||
     firstExisting("/opt/homebrew/opt/lld/bin/wasm-ld", "/usr/local/opt/lld/bin/wasm-ld") || which("wasm-ld");
   if (!clang) return { missing: `no clang++ found (set ${ENV.clang})` };
   if (!ld) return { missing: `no wasm-ld found (set ${ENV.wasmLd})` };
