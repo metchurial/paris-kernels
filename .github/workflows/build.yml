@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Builds paris-kernels.wasm with clang and wasm-ld from LLVM 23, fails if two builds differ, and keeps the module as
-# a workflow artifact. The C++ uses #embed, which needs clang 19 or later.
+# Builds paris-kernels.wasm with tools/release/build.sh, in the toolchain image a release is built with, fails if two
+# builds differ, and keeps the module and its SHA-256 as a workflow artifact.
 name: build
 
 on:
@@ -14,33 +14,15 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    env:
-      PARIS_CLANG: clang++-23
-      PARIS_WASM_LD: wasm-ld-23
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      # LLVM's own packages, which include the WebAssembly target and lld's wasm-ld. Only clang and lld: the debugger
-      # and language server that apt.llvm.org's install script adds pull in packages the build does not need.
-      - name: Install clang and wasm-ld
-        run: |
-          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc
-          echo "deb http://apt.llvm.org/noble/ llvm-toolchain-noble-23 main" | sudo tee /etc/apt/sources.list.d/llvm-23.list
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang-23 lld-23
-          clang++-23 --version
-
-      - name: Check the build is reproducible
-        run: node tools/build/build.mjs --check
-
-      - name: Build
-        run: node tools/build/build.mjs
+      - name: Build in the release image
+        run: tools/release/build.sh
 
       - uses: actions/upload-artifact@v4
         with:
           name: paris-kernels.wasm
-          path: dist/paris-kernels.wasm
+          path: |
+            dist/release/paris-kernels.wasm
+            dist/release/paris-kernels.wasm.sha256
