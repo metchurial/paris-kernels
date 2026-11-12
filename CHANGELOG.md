@@ -2,6 +2,19 @@
 
 This file follows Keep a Changelog 1.1.0, and versions follow Semantic Versioning 2.0.0.
 
+## Unreleased
+
+### Added
+
+- `tools/release/Dockerfile`, a toolchain image of LLVM 23.1.4 and Node.js 24.22.3 for linux/amd64 pinned by
+  sha256, and `tools/release/build.sh`, which builds a release module in it from a read-only checkout.
+- `--out <folder>` for `tools/build/build.mjs`, and `paris-kernels.wasm.sha256` beside every module it writes.
+
+### Changed
+
+- `tools/build/build.mjs --check` writes the module after the two builds compare equal.
+- The workflow builds with the release image.
+
 ## 0.1.0 - 2026-11-11
 
 ### Added

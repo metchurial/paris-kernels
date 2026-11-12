@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Builds the kernels in `src/` into `dist/paris-kernels.wasm`.
+ * Builds the kernels in `src/` into `dist/paris-kernels.wasm`, and writes its SHA-256 beside it in
+ * `paris-kernels.wasm.sha256`, in the format `sha256sum -c` reads.
  *
  * ```sh
- * node tools/build/build.mjs            # write dist/paris-kernels.wasm
- * node tools/build/build.mjs --check    # build twice and fail if the two builds differ
+ * node tools/build/build.mjs                  # write dist/paris-kernels.wasm
+ * node tools/build/build.mjs --check          # build twice, fail if the two builds differ, else write
+ * node tools/build/build.mjs --out /tmp/rel   # write to /tmp/rel instead of dist/
  * ```
  *
  * The compiler is clang++ with the wasm32 target, and the linker is wasm-ld: `$PARIS_CLANG` and `$PARIS_WASM_LD`,
@@ -27,10 +29,17 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const srcDir = path.join(root, "src");
-const outFile = path.join(root, "dist", "paris-kernels.wasm");
+const outName = "paris-kernels.wasm";
 
 /** Environment variables that name the toolchain. */
 const ENV = Object.freeze({ clang: "PARIS_CLANG", wasmLd: "PARIS_WASM_LD" });
+
+/**
+ * Command-line flags.
+ *
+ * @enum {string}
+ */
+const FLAG = Object.freeze({ check: "--check", out: "--out" });
 
 // The feature set is spelled out from the MVP up rather than taken from clang's default CPU, which gains features
 // between releases: these are the features every supported browser has shipped (P7, decision 3).
@@ -147,22 +156,37 @@ function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
+/**
+ * Returns the output folder: the argument after `--out`, else `dist/`.
+ *
+ * @param {string[]} argv the command-line arguments
+ * @returns {string} an absolute path
+ * @throws {Error} if `--out` is the last argument
+ */
+function outDir(argv) {
+  const i = argv.indexOf(FLAG.out);
+  if (i < 0) return path.join(root, "dist");
+  if (i + 1 >= argv.length) throw new Error(`${FLAG.out} needs a folder`);
+  return path.resolve(argv[i + 1]);
+}
+
 const tc = toolchain();
 if (tc.missing) {
   console.error(`cannot build the kernels: ${tc.missing}`);
   process.exit(1);
 }
-if (process.argv.includes("--check")) {
-  const first = compile(tc);
+const dir = outDir(process.argv);
+const bytes = compile(tc);
+if (process.argv.includes(FLAG.check)) {
   const second = compile(tc);
-  if (!first.equals(second)) {
-    console.error(`two builds differ: sha256 ${sha256(first)} and ${sha256(second)}`);
+  if (!bytes.equals(second)) {
+    console.error(`two builds differ: sha256 ${sha256(bytes)} and ${sha256(second)}`);
     process.exit(1);
   }
-  console.log(`reproducible: ${first.length} bytes, sha256 ${sha256(first)}, ${tc.version}`);
-} else {
-  const bytes = compile(tc);
-  mkdirSync(path.dirname(outFile), { recursive: true });
-  writeFileSync(outFile, bytes);
-  console.log(`built ${path.relative(root, outFile)}: ${bytes.length} bytes, sha256 ${sha256(bytes)}, ${tc.version}`);
+  console.log("reproducible: two builds are byte equal");
 }
+const hash = sha256(bytes);
+mkdirSync(dir, { recursive: true });
+writeFileSync(path.join(dir, outName), bytes);
+writeFileSync(path.join(dir, `${outName}.sha256`), `${hash}  ${outName}\n`);
+console.log(`built ${path.join(dir, outName)}: ${bytes.length} bytes, sha256 ${hash}, ${tc.version}`);

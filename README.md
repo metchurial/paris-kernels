@@ -18,7 +18,8 @@ brew install llvm lld
 node tools/build/build.mjs
 ```
 
-The script writes `dist/paris-kernels.wasm` and prints its size, its SHA-256 and the clang that built it. It looks for
+The script writes `dist/paris-kernels.wasm` and its SHA-256 in `dist/paris-kernels.wasm.sha256`, and prints the size,
+the hash and the clang that built it. `--out <folder>` writes to another folder. It looks for
 the compiler in `$PARIS_CLANG`, then Homebrew's `llvm`, then `clang++` on `PATH`, and for the linker in
 `$PARIS_WASM_LD`, then Homebrew's `lld`, then `wasm-ld` on `PATH`. On Ubuntu with LLVM 23 from apt.llvm.org:
 
@@ -28,11 +29,33 @@ PARIS_CLANG=clang++-23 PARIS_WASM_LD=wasm-ld-23 node tools/build/build.mjs
 
 The build is reproducible. The sources compile in sorted order under names relative to `src/`, the link strips names
 and custom sections, and the script refuses a module that contains a path of the machine that built it. Two builds
-with the same clang are byte equal; a different clang version emits different bytes. To check this on your machine:
+with the same clang are byte equal; a different clang version or build of clang emits different bytes. To build twice
+and fail if the two differ:
 
 ```sh
 node tools/build/build.mjs --check
 ```
+
+## Release build
+
+A release module comes from the Docker image in `tools/release/Dockerfile`: LLVM 23.1.4 from the LLVM project's
+release on GitHub, and Node.js 24.22.3 on Debian 13, for linux/amd64, each pinned by sha256. The workflow builds with
+the same image. You need Docker; on an Apple silicon Mac, Docker Desktop runs the amd64 image under emulation.
+
+From a clean checkout of the commit to release:
+
+```sh
+tools/release/build.sh
+cat dist/release/paris-kernels.wasm.sha256
+```
+
+The script refuses a working tree with changes or untracked files. It builds the image (the first build downloads
+1.2 GB), then runs `node tools/build/build.mjs --check` in a container with no network, the checkout mounted
+read-only and `SOURCE_DATE_EPOCH` set to the time of the HEAD commit. It writes `paris-kernels.wasm` and
+`paris-kernels.wasm.sha256` to `dist/release/`, or to the folder you pass as its first argument. Attach both files to
+the GitHub release and put the hash in its notes.
+
+To check a published release, check out its tag, run the script and compare the hash with the release's.
 
 The flags are in `tools/build/build.mjs`:
 
@@ -139,7 +162,8 @@ src/<module>/        one folder per module; <module>.h is its public header wher
 src/status/          the status codes, PARIS_KERNEL_ABI and PARIS_EXPORT
 src/text/            text compared by code point, as PostgreSQL's "C" collation orders it
 tools/build/         build.mjs builds the module; brotli-data.mjs regenerates the Brotli data
-dist/                the built module (not committed)
+tools/release/       the release toolchain image and build.sh, which builds a release in it
+dist/                the built module, and release builds in dist/release/ (not committed)
 ```
 
 ## Tests
