@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 /// \file
 /// Blocked Bloom filters for predicate transfer between join inputs. Field order is part of the ABI; paris-parquet's
-/// `src/page/infrastructure/kernels/join.js` mirrors it.
+/// `src/infrastructure/kernels/join.js` mirrors it.
 ///
 /// The layout is Parquet's split block Bloom filter: 32-byte blocks of eight 32-bit words, a key setting one bit in
 /// each word of the one block its hash picks. A test is one block load and one compare (two v128 lanes), so a probe

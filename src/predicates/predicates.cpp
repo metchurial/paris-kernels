@@ -4,8 +4,8 @@
 // selection vector is built from a bitmap only when the caller wants row numbers.
 //
 // The oracle is paris-parquet's own per-row evaluation (compileFilter in
-// `src/page/application/engine/builder/query.js`, the bound expressions of
-// `src/page/application/engine/expressions/expr.js`). A value the kernel cannot decide exactly as JS would (text that
+// `src/application/engine/builder/query.js`, the bound expressions of
+// `src/application/engine/expressions/expr.js`). A value the kernel cannot decide exactly as JS would (text that
 // is not valid UTF-8 or starts with a byte order mark, which TextDecoder turns into something else; case folding of
 // non-ASCII text) is reported undecided, and JS evaluates that value itself.
 #include <wasm_simd128.h>
@@ -52,7 +52,7 @@ inline T* ptr(uint32_t at) {
 inline bool bit_of(const uint8_t* bits, uint32_t i) { return (bits[i >> 3] >> (i & 7)) & 1; }
 
 // A block of stored values as the doubles JS compares (typeSpec's conversions in paris-parquet's
-// `src/page/infrastructure/parquet/types.js`).
+// `src/infrastructure/parquet/types.js`).
 void to_doubles(uint32_t kind, uint32_t transform, double k, const uint8_t* values, uint32_t from, uint32_t n,
                 double* dst) {
   switch (kind) {

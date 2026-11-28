@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Zstandard frames (RFC 8878) decoded into dst[0, cap). The JS oracle is zstdDecompress in paris-parquet's
-// `src/page/infrastructure/parquet/codecs.js`; on every input this kernel accepts its output is the oracle's, byte for
+// `src/infrastructure/parquet/codecs.js`; on every input this kernel accepts its output is the oracle's, byte for
 // byte.
 //
 // Covered: any number of frames and skippable frames, raw, RLE and compressed blocks, raw, RLE, Huffman and treeless

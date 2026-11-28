@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 /// \file
 /// Grouping and aggregate folds in the arena, and the sketch a key-only pass gathers before grouping. Field order is
-/// part of the ABI; paris-parquet's `src/page/infrastructure/kernels/aggregate.js` mirrors it.
+/// part of the ABI; paris-parquet's `src/infrastructure/kernels/aggregate.js` mirrors it.
 ///
 /// A grouped aggregate is one Agg in a kernel instance of its own (JS makes the instance with an arena sized from the
 /// memory budget and drops it when the answer is out). Every group is one record in a hash table: its key, its row
@@ -16,7 +16,7 @@
 namespace paris::agg {
 
 /// How a column's values are stored in the call: as the column batch kinds (paris-parquet's
-/// `src/page/domain/values/column-batch.js`).
+/// `src/domain/values/column-batch.js`).
 enum Store : uint32_t {
   kStNone = 0,
   kStI32 = 1,
@@ -39,7 +39,7 @@ enum Domain : uint32_t {
 };
 
 /// How a stored integer becomes the double a temporal value is (paris-parquet's
-/// `src/page/infrastructure/parquet/types.js`, as predicates.h has it).
+/// `src/infrastructure/parquet/types.js`, as predicates.h has it).
 enum Transform : uint32_t { kTrNone = 0, kTrMultiply = 1, kTrDivide = 2, kTrNanos = 3 };
 
 /// One column over the call's rows (row 0 is the call's first row). Pointers are byte offsets into linear memory.

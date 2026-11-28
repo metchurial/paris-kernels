@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Snappy's block format, both ways. The JS oracles are snappyDecompress in paris-parquet's
-// `src/page/infrastructure/parquet/codecs.js` and encSnappy in its `src/page/infrastructure/parquet/codecs-encode.js`:
+// `src/infrastructure/parquet/codecs.js` and encSnappy in its `src/infrastructure/parquet/codecs-encode.js`:
 // the decoder agrees with snappyDecompress on every input it accepts, and the encoder emits encSnappy's bytes exactly,
 // so a file written with the kernel is the file written without it.
 //
