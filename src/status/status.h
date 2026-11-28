@@ -4,7 +4,7 @@
 ///
 /// A kernel never traps on bad input or on memory it cannot get: it returns one of these and JS decides what
 /// happens next (slice further, take its own path, or refuse with the numbers). The values are part of the ABI;
-/// paris-parquet's `src/page/infrastructure/kernels/loader.js` mirrors them as STATUS.
+/// paris-parquet's `src/infrastructure/kernels/loader.js` mirrors them as STATUS.
 #pragma once
 
 #include <stdint.h>

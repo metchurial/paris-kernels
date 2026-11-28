@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // LZ4's block format (parquet LZ4_RAW), its Hadoop framing (parquet's deprecated LZ4), and the block encoder. The JS
-// oracles are lz4BlockDecompress and lz4HadoopDecompress in paris-parquet's `src/page/infrastructure/parquet/codecs.js`
-// and encLz4Raw in its `src/page/infrastructure/parquet/codecs-encode.js`; the encoder emits encLz4Raw's bytes
+// oracles are lz4BlockDecompress and lz4HadoopDecompress in paris-parquet's `src/infrastructure/parquet/codecs.js`
+// and encLz4Raw in its `src/infrastructure/parquet/codecs-encode.js`; the encoder emits encLz4Raw's bytes
 // exactly.
 //
 // A block is a run of sequences: a token (literal length in the high nibble, match length - 4 in the low, 15 meaning

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // A nested column's definition and repetition levels turned into Arrow-style lists (offsets and validity per depth),
 // with the leaf values moved into their slots. The JS oracle is assemble in paris-parquet's
-// `src/page/infrastructure/parquet/encoding.js`: reading the batch back row by row (a null list, an empty one, or one
+// `src/infrastructure/parquet/encoding.js`: reading the batch back row by row (a null list, an empty one, or one
 // holding the next depth's slots) gives what it builds.
 //
 // Each level entry starts a slot at the depth its repetition level names, and goes deeper while the definition level

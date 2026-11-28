@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // A Parquet data page (or dictionary page) decoded straight into a column batch (P7, decision 5): levels, then
 // values of any encoding, written as the batch's fixed-width values, bits, or 16-byte views over UTF-8 bytes. The JS
-// oracle is decodeValues, readPage and assemble in paris-parquet's `src/page/infrastructure/parquet/encoding.js`; for
+// oracle is decodeValues, readPage and assemble in paris-parquet's `src/infrastructure/parquet/encoding.js`; for
 // every page this kernel accepts (kOk) the batch reads back, row by row, as what the oracle builds.
 //
 // Untrusted input is the page's bytes. Every read is checked against its section's length, every write against the

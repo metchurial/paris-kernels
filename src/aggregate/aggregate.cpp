@@ -11,7 +11,7 @@
 // find their group by code, and a slice is decided per entry too.
 //
 // The oracle is the JS fold each Op names, in paris-parquet (feedGroups in
-// `src/page/application/engine/builder/query.js` for the builder, `src/page/application/engine/expressions/funcs.js`
+// `src/application/engine/builder/query.js` for the builder, `src/application/engine/expressions/funcs.js`
 // for SQL): a fold adds the same doubles in the same order, so what comes out is the same to the last bit.
 #include "aggregate.h"
 
@@ -387,7 +387,7 @@ inline const uint8_t* view_bytes(const uint8_t* views, uint32_t bytes, uint32_t 
   return ptr<uint8_t>(bytes + (load32(v + 8) - bytes_lo));
 }
 
-// Text JS holds as its bytes' own characters (paris-parquet's `src/page/domain/values/column-batch.js` decodes with
+// Text JS holds as its bytes' own characters (paris-parquet's `src/domain/values/column-batch.js` decodes with
 // TextDecoder, which drops a leading byte order mark and replaces invalid sequences): anything else is JS's to fold.
 inline bool text_exact(const uint8_t* s, uint32_t n) {
   if (paris::text::all_ascii(s, n)) return true;
@@ -403,7 +403,7 @@ inline uint32_t code_at(const Column& c, uint32_t r) {
 inline bool present(const Column& c, uint32_t r) { return !c.validity || bit_of(ptr<uint8_t>(c.validity), r); }
 
 // A stored integer as the double a temporal column's value is (to_doubles in
-// `predicates.cpp`, after paris-parquet's `src/page/infrastructure/parquet/types.js`).
+// `predicates.cpp`, after paris-parquet's `src/infrastructure/parquet/types.js`).
 inline double transformed(const Column& c, int64_t x) {
   switch (c.transform) {
     case kTrMultiply: return static_cast<double>(x) * c.k;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /// \file
-/// Order without strings. Field order is part of the ABI; paris-parquet's `src/page/infrastructure/kernels/order.js`
+/// Order without strings. Field order is part of the ABI; paris-parquet's `src/infrastructure/kernels/order.js`
 /// mirrors it.
 ///
 /// Within one call (a row group's sort columns), every key compares as a fixed-width integer: a dictionary's entries

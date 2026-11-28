@@ -2,10 +2,10 @@
 // Ranking rows by ORDER BY keys (order.h): the best k of a row group's rows, with the bounds a top-N or a stretch of a
 // sorted scroll puts on them (order_top), or every row of a call in order (order_sort).
 //
-// The oracle is paris-parquet's builder comparator (buildComparator in `src/page/application/engine/builder/query.js`):
+// The oracle is paris-parquet's builder comparator (buildComparator in `src/application/engine/builder/query.js`):
 // text by code point (for valid UTF-8, the order of its bytes), numbers by their double, NULL and NaN together at the
 // end the key's flags name, and rows that tie on every key in the order they come. With kNanHigh and kExact it is the
-// SQL executor's (rxComparator in `src/page/application/engine/executor/exec.js`), where NaN is a number above every
+// SQL executor's (rxComparator in `src/application/engine/executor/exec.js`), where NaN is a number above every
 // other and integers and decimals compare by value.
 //
 // order_top compares a row first by its first key's first word (below) against the worst row kept and the bounds, so

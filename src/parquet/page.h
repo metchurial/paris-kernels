@@ -2,7 +2,7 @@
 /// \file
 /// What the page decoder and the nested-list assembler share with JS: the descriptor JS fills in the arena for one
 /// call, and the numbers it uses for physical types, encodings and output kinds. The field order is part of the ABI;
-/// paris-parquet's `src/page/infrastructure/kernels/pages.js` mirrors it.
+/// paris-parquet's `src/infrastructure/kernels/pages.js` mirrors it.
 #pragma once
 
 #include <stdint.h>

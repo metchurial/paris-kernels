@@ -2,7 +2,7 @@
 /// \file
 /// What the predicate kernels share with the page decoder and with JS: the descriptors JS fills in the arena, and the
 /// evaluation of a dictionary's bitset over a page's encoded indices. Field order is part of the ABI;
-/// paris-parquet's `src/page/infrastructure/kernels/predicates.js` mirrors it.
+/// paris-parquet's `src/infrastructure/kernels/predicates.js` mirrors it.
 #pragma once
 
 #include <stdint.h>
@@ -32,7 +32,7 @@ enum Op : uint32_t {
 enum NumKind : uint32_t { kNumI32 = 0, kNumI64 = 1, kNumF32 = 2, kNumF64 = 3, kNumI128 = 4 };
 
 /// How a stored number becomes the double the engine compares, exactly as paris-parquet's
-/// `src/page/infrastructure/parquet/types.js` converts it: a date's days times 86,400,000; microseconds divided by
+/// `src/infrastructure/parquet/types.js` converts it: a date's days times 86,400,000; microseconds divided by
 /// 1,000; nanoseconds as toMillis reads them (an int64 past 2^53 is divided by 1,000 as an integer first).
 enum Transform : uint32_t { kNoTransform = 0, kMultiply = 1, kDivide = 2, kNanos = 3 };
 

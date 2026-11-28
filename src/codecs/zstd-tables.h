@@ -3,7 +3,7 @@
 /// Zstandard's fixed tables (RFC 8878 section 3.1.1.3.2): the literal length, match length and offset codes' baselines
 /// and extra bits, and the predefined distributions both the decoder and the encoder build FSE tables from. They are
 /// the same numbers as LL_BASE, ML_BASE and friends in paris-parquet's
-/// `src/page/infrastructure/parquet/codecs.js`. The tables are RFC 8878's, under the IETF Trust's license
+/// `src/infrastructure/parquet/codecs.js`. The tables are RFC 8878's, under the IETF Trust's license
 /// (`THIRD_PARTY_NOTICES.md`).
 #pragma once
 

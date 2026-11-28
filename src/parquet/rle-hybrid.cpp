@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Parquet's RLE / bit-packed hybrid encoding, decoded into int32 (dictionary indices, definition and repetition levels,
-// booleans). The JS oracle is rleHybridJs in paris-parquet's `src/page/infrastructure/parquet/encoding.js`; on every
+// booleans). The JS oracle is rleHybridJs in paris-parquet's `src/infrastructure/parquet/encoding.js`; on every
 // input this kernel accepts (status kOk) its output is the oracle's, value for value.
 //
 // A run header is a ULEB128 varint. Odd: a bit-packed run of (header >> 1) groups of eight values, each group `width`
